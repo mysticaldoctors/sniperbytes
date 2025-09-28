@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNIPER BYTES - Coming Soon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated background elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .binary-code {
+            position: absolute;
+            color: rgba(0, 255, 157, 0.1);
+            font-size: 14px;
+            white-space: nowrap;
+            animation: flow 20s linear infinite;
+        }
+        
+        @keyframes flow {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .logo-main {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ff9d, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-subtitle {
+            font-size: 1.2rem;
+            color: #00ccff;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            min-width: 100px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 157, 0.5);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ff9d, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+            color: #b0b0b0;
+        }
+        
+        .notify-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .notify-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #00ccff;
+        }
+        
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            font-size: 1rem;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .email-input:focus {
+            border-color: #00ff9d;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+        
+        .notify-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #00ff9d, #00ccff);
+            color: #0c0c0c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .notify-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 157, 0.4);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: #00ccff;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+        
+        .social-icon:hover {
+            background: rgba(0, 255, 157, 0.1);
+            color: #00ff9d;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .success {
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+        }
+        
+        .error {
+            background: rgba(255, 50, 50, 0.1);
+            border: 1px solid #ff3232;
+            color: #ff6b6b;
+        }
+        
+        .sniper-scope {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #00ff9d;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: pulse 4s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.1; }
+            50% { transform: scale(1.2); opacity: 0.05; }
+            100% { transform: scale(0.8); opacity: 0.1; }
+        }
+        
+        .scope-1 {
+            top: 10%;
+            left: 10%;
+        }
+        
+        .scope-2 {
+            bottom: 10%;
+            right: 10%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo-main {
+                font-size: 3.5rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 1rem;
+                letter-spacing: 5px;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .countdown {
+                gap: 1rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 1rem 0.5rem;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .email-form {
+                flex-direction: column;
+            }
+            
+            .notify-btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-main {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-elements" id="binaryContainer"></div>
+    
+    <div class="sniper-scope scope-1"></div>
+    <div class="sniper-scope scope-2"></div>
+    
+    <div class="container">
+        <div class="logo">
+            <h1 class="logo-main">SNIPER BYTES</h1>
+            <div class="logo-subtitle">Precision Technology</div>
+        </div>
+        
+        <p class="tagline">We're building the next generation of precision technology solutions. Fast, accurate, and reliable.</p>
+        
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+        
+        <div class="notify-section">
+            <h2 class="notify-title">Get Notified When We Launch</h2>
+            <p>Be the first to know when SNIPER BYTES goes live. Enter your email below.</p>
+            
+            <div class="email-form">
+                <input type="email" class="email-input" id="emailInput" placeholder="Your email address">
+                <button class="notify-btn" onclick="subscribe()">Notify Me</button>
+            </div>
+            
+            <div id="message" class="message"></div>
+        </div>
+        
+        <div class="social-links">
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+    </div>
+
+    <script>
+        // Create binary code background
+        function createBinaryBackground() {
+            const binaryContainer = document.getElementById('binaryContainer');
+            const binaryChars = '01';
+            const numberOfElements = 50;
+            
+            for (let i = 0; i < numberOfElements; i++) {
+                const binaryElement = document.createElement('div');
+                binaryElement.classList.add('binary-code');
+                
+                // Generate random binary string
+                let binaryString = '';
+                const length = Math.floor(Math.random() * 30) + 20;
+                for (let j = 0; j < length; j++) {
+                    binaryString += binaryChars.charAt(Math.floor(Math.random() * binaryChars.length));
+                }
+                
+                binaryElement.textContent = binaryString;
+                binaryElement.style.left = `${Math.random() * 100}%`;
+                binaryElement.style.animationDelay = `${Math.random() * 20}s`;
+                binaryElement.style.fontSize = `${Math.random() * 6 + 10}px`;
+                
+                binaryContainer.appendChild(binaryElement);
+            }
+        }
+        
+        // Set launch date (2 months from now)
+        const launchDate = new Date();
+        launchDate.setMonth(launchDate.getMonth() + 2);
+        launchDate.setHours(12, 0, 0, 0);
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById('countdown').innerHTML = '<h2>We\'re Live!</h2>';
+            }
+        }
+        
+        function subscribe() {
+            const email = document.getElementById('emailInput').value;
+            const messageDiv = document.getElementById('message');
+            
+            if (!email || !validateEmail(email)) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.className = 'message error';
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            // In a real application, you would send this to a server
+            messageDiv.textContent = 'Thank you! We\'ll notify you when SNIPER BYTES launches.';
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+            document.getElementById('emailInput').value = '';
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Initialize
+        createBinaryBackground();
+        updateCountdown();
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        
+        // Add keyboard support for email input
+        document.getElementById('emailInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                subscribe();
+            }
+        });
+    </script>
+</body>
+</html>
